@@ -299,15 +299,19 @@ This is useful for maintaining parallel vanilla and modded playthroughs.
 
 ### Q: Where should mod files be placed?
 
-**A:** Mod files (`.dll` and `.pck`) should be placed directly in the `mods` folder inside the game's root directory:
+**A:** Each mod should have its own subfolder inside the `mods` folder in the game's root directory. The `.dll` and `.pck` files for each mod go into their respective subfolder:
 ```
 <GameDirectory>/mods/
-  ├── mod_name.dll
-  ├── mod_name.pck
-  └── mod_manifest.json  (optional)
+  ├── ModA/
+  │   ├── ModA.dll
+  │   ├── ModA.pck
+  │   └── mod_manifest.json  (optional)
+  └── ModB/
+      ├── ModB.dll
+      └── ModB.pck
 ```
 
-**Do NOT** create sub-folders for each mod unless the mod specifically requires it. SlaySP2Manager handles all of this automatically.
+Each mod **must** have its own subfolder — do not mix files from different mods in the same directory. SlaySP2Manager handles all of this automatically.
 
 ---
 

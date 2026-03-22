@@ -33,7 +33,7 @@
 
 ### Q：支持 macOS 或 Linux 吗？
 
-**A：** 目前，SlaySP2Manager 仅支持 **Windows 10/11 (x64)**。macOS 和 Linux 支持可能在未来添加。
+**A：** 目前，SlaySP2Manager 仅支持 **Windows 10/11 (x64)**。macOS/Linux 支持可能在未来添加。
 
 ---
 
@@ -299,15 +299,19 @@ SlaySP2Manager 可以自动检测此路径。如果无法检测，请在设置�
 
 ### Q：Mod 文件应该放在哪里？
 
-**A：** Mod 文件（`.dll` 和 `.pck`）应直接放置在游戏根目录下的 `mods` 文件夹中：
+**A：** 每个 Mod 都需要在游戏根目录下的 `mods` 文件夹中拥有自己独立的子文件夹。每个 Mod 的 `.dll` 和 `.pck` 文件放入各自的子文件夹中：
 ```
 <游戏目录>/mods/
-  ├── mod_name.dll
-  ├── mod_name.pck
-  └── mod_manifest.json  （可选）
+  ├── ModA/
+  │   ├── ModA.dll
+  │   ├── ModA.pck
+  │   └── mod_manifest.json  （可选）
+  └── ModB/
+      ├── ModB.dll
+      └── ModB.pck
 ```
 
-**不要** 为每个 Mod 创建子文件夹，除非 Mod 明确要求这样做。SlaySP2Manager 会自动处理所有这些。
+每个 Mod **必须** 拥有自己的子文件夹——不要将不同 Mod 的文件混放在同一目录中。SlaySP2Manager 会自动处理所有这些。
 
 ---
 
