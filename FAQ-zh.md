@@ -299,19 +299,48 @@ SlaySP2Manager 可以自动检测此路径。如果无法检测，请在设置�
 
 ### Q：Mod 文件应该放在哪里？
 
-**A：** 每个 Mod 都需要在游戏根目录下的 `mods` 文件夹中拥有自己独立的子文件夹。每个 Mod 的 `.dll` 和 `.pck` 文件放入各自的子文件夹中：
+**A：** 每个 Mod 都需要在游戏根目录下的 `mods` 文件夹中拥有自己独立的子文件夹：
 ```
 <游戏目录>/mods/
   ├── ModA/
   │   ├── ModA.dll
   │   ├── ModA.pck
-  │   └── mod_manifest.json  （可选）
+  │   └── ModA.json          ← 清单文件（必须）
   └── ModB/
       ├── ModB.dll
-      └── ModB.pck
+      ├── ModB.pck
+      └── mod_manifest.json   ← 清单文件（必须）
 ```
 
-每个 Mod **必须** 拥有自己的子文件夹——不要将不同 Mod 的文件混放在同一目录中。SlaySP2Manager 会自动处理所有这些。
+每个 Mod **必须** 拥有自己的子文件夹——不要将不同 Mod 的文件混放在同一目录中。
+
+**关于清单文件（Manifest）：**
+
+每个 Mod 文件夹中 **必须** 包含一个清单 JSON 文件，SlaySP2Manager 才能将其识别为有效的 Mod。清单文件必须包含以下 **四个必填字段**：
+
+```json
+{
+  "id": "my_mod_id",
+  "name": "My Mod Name",
+  "has_dll": true,
+  "has_pck": true,
+  "version": "1.0.0",
+  "author": "Author Name"
+}
+```
+
+| 字段 | 是否必填 | 说明 |
+|------|----------|------|
+| `id` | ✅ 必填 | Mod 的唯一标识符（不能为空） |
+| `name` | ✅ 必填 | Mod 的显示名称（不能为空） |
+| `has_dll` | ✅ 必填 | 该 Mod 是否包含 `.dll` 文件 |
+| `has_pck` | ✅ 必填 | 该 Mod 是否包含 `.pck` 文件 |
+| `version` | 可选 | 版本号字符串 |
+| `author` | 可选 | 作者名称 |
+
+> **💡 提示：** 清单文件的文件名是灵活的——可以是 `<文件夹名>.json`、`mod_manifest.json`，或文件夹内的任意 `.json` 文件。SlaySP2Manager 会自动扫描并识别。
+
+通过 SlaySP2Manager 安装 Mod 时，应用会自动处理所有这些。
 
 ---
 
