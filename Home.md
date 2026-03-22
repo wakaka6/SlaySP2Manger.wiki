@@ -21,7 +21,7 @@ This is the official knowledge base for the Slay the Spire 2 Mod Manager. Here y
 
 - 📦 [Download SlaySP2Manager](https://github.com/wakaka6/SlaySP2Manger/releases)
 - 🐛 [Report a Bug](https://github.com/wakaka6/SlaySP2Manger/issues/new)
-- 🌐 [Nexus Mods - Slay the Spire 2](https://www.nexusmods.com/slaythe spire2)
+- 🌐 [Nexus Mods - Slay the Spire 2](https://www.nexusmods.com/games/slaythespire2)
 - 💬 [Discussions](https://github.com/wakaka6/SlaySP2Manger/discussions)
 
 ---
